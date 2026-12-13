@@ -1,3 +1,4 @@
+#http
 # The HTTP port comes first: NGINX proxies canarytokens.by.vincent.mahn.ke to the first host port in
 # this file (Uptime Kuma checks /healthz there).
 services:
