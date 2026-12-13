@@ -1,0 +1,33 @@
+# The HTTP port comes first: NGINX proxies canarytokens.by.vincent.mahn.ke to the first host port in
+# this file (Uptime Kuma checks /healthz there).
+services:
+  canary:
+    image: ghcr.io/mahn-ke/canarytokens-by-vincent/canary:latest
+    mem_limit: 128m
+    ports:
+      # Bait .env and /healthz; hetzner2's NGINX default server passes .env requests here
+      - "127.0.0.1:3031:8080"
+      # SMTP; NGINX's stream proxy forwards the public port 587 with a PROXY protocol header
+      - "127.0.0.1:2587:2587"
+    environment:
+      # Where the decoy logins point: hetzner2's public address, port 587
+      PUBLIC_SMTP_HOST: 88.99.215.101
+      PUBLIC_SMTP_PORT: "587"
+      # The Wazuh manager's syslog listener, on the wazuh-by-vincent stack's network
+      SYSLOG_HOST: wazuh.manager
+      SYSLOG_PORT: "514"
+    volumes:
+      # The decoys handed out (SQLite) and the STARTTLS certificate
+      - data:/data
+    networks:
+      - default
+      - wazuh
+    restart: unless-stopped
+
+networks:
+  wazuh:
+    external: true
+    name: wazuh_default
+
+volumes:
+  data:
