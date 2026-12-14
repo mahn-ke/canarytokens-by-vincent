@@ -1,4 +1,4 @@
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 
 # openssl makes the self-signed certificate for STARTTLS on first start
 RUN apk add --no-cache openssl \
