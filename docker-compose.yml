@@ -3,7 +3,7 @@
 # this file (Uptime Kuma checks /healthz there).
 services:
   canary:
-    image: ghcr.io/mahn-ke/canarytokens-by-vincent/canary:latest@sha256:7f4da874e8b546f6e401d730c8f7d547944590cad9af80be7212c7069d394678
+    image: ghcr.io/mahn-ke/canarytokens-by-vincent/canary:latest@sha256:66bff93f84ad36eabd76305e532c50d43acd51d720fa6f9e8543052cd667fa2b
     mem_limit: 128m
     ports:
       # Bait .env and /healthz; hetzner2's NGINX default server passes .env requests here
